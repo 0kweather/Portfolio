@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eaceb0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Alex Bronzini-Vender</title>
 <meta name="description" content="Alex Bronzini-Vender is a writer from New York, NY.">
@@ -33,16 +32,19 @@
    ============================================================ */
 :root {
 	--base-size: 11px;        /* everything is sized in rem, so this scales the whole page */
-	--page-bg: #ffffff;       /* white */
-	--ink: #2e2e2e;           /* near-black text */
-	--muted: #78746a;         /* works dates — lighter than body text */
-	--rule: #dcd9d2;          /* hairlines between works rows */
+	/* One theme only — no light/dark switching. The greys are warmed to sit on the
+	   tan page and tuned to the same contrast ratios the site had on white:
+	   --muted ~4.6:1, --rule ~1.4:1, --chip ~1.2:1 against --page-bg. */
+	--page-bg: #eaceb0;       /* tan */
+	--ink: #2e2e2e;           /* near-black text — 9:1 on the page */
+	--muted: #655744;         /* works dates — lighter than body text */
+	--rule: #ccab88;          /* hairlines between works rows */
 	--accent: #a23c25;        /* oxblood — keyboard focus outline */
-	--chip: #eceae5;          /* toggle button background — opaque fallback */
+	--chip: #dcbc99;          /* toggle button background — opaque fallback */
 	/* Frosted-glass veil for the toggle buttons. Tuned so that over the bare page
 	   it composites to the same tone as --chip: the buttons look unchanged at rest
 	   and only pick up the blurred page as content scrolls behind them. */
-	--chip-veil: rgba(229, 229, 229, 0.65);
+	--chip-veil: rgba(212, 178, 141, 0.65);
 	--pad: 32px;    /* mobile page margin */
 	--inset: 32px;  /* desktop page margin — also the toggle's offset from the corner */
 	/* Clearance so scrolled content stops above the toggle rather than under it.
@@ -62,29 +64,6 @@
 	:root { --toolbar-slack: calc(100lvh - 100svh); }
 }
 
-/* ---------- dark mode ----------
-   System-driven only — there's no manual switch, so nothing here depends on a
-   class or attribute being set by JS. Every color on the page comes from the
-   tokens above, so overriding them is the whole theme.
-
-   The greys are picked to hold the same *contrast ratios* against the page as
-   their light counterparts, not to be numeric inversions: --muted stays ~4.6:1
-   against the background and --rule stays a hairline, which is what keeps the
-   works table reading the same way in both themes. --rule and --chip are a
-   step stronger than the math alone would give, because a low-contrast light
-   line on a dark field disappears sooner than the reverse. */
-@media (prefers-color-scheme: dark) {
-	:root {
-		--page-bg: #191919;
-		--ink: #c5c5c5;
-		--muted: #848484;   /* works dates — ~4.6:1 on the page, matching light mode */
-		--rule: #383838;
-		--chip: #2a2a2a;
-		--chip-veil: rgba(48, 48, 48, 0.65);   /* composites to --chip over the bare page */
-		--accent: #d96a4a;  /* oxblood lifted until the focus ring clears 5:1 on #191919 */
-	}
-}
-
 /* ============================================================
    Reset / base
    ============================================================ */
@@ -92,9 +71,9 @@
 html, body { margin: 0; padding: 0; min-height: 100%; background-color: var(--page-bg); }
 html {
 	font-size: var(--base-size); -webkit-text-size-adjust: none;
-	/* lets the browser paint its own furniture (scrollbars, overscroll gutter,
-	   the flash before first paint) to match the active theme */
-	color-scheme: light dark;
+	/* light only: keeps scrollbars and form furniture light even when the
+	   system is in dark mode, since the page itself never goes dark */
+	color-scheme: light;
 }
 body {
 	-webkit-font-smoothing: antialiased;
