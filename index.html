@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#252525" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Alex Bronzini-Vender</title>
 <meta name="description" content="Alex Bronzini-Vender is a writer from New York, NY.">
@@ -32,19 +33,21 @@
    ============================================================ */
 :root {
 	--base-size: 11px;        /* everything is sized in rem, so this scales the whole page */
-	/* One theme only — no light/dark switching. The greys are tinted to sit on the
-	   bone page and tuned to the same contrast ratios the site had on white:
-	   --muted ~4.6:1, --rule ~1.4:1, --chip ~1.2:1 against --page-bg. */
-	--page-bg: #f4f1ea;       /* bone */
-	--ink: #2e2e2e;           /* near-black text — 12:1 on the page */
-	--muted: #6d6b67;         /* works dates — lighter than body text */
-	--rule: #cfcbc3;          /* hairlines between works rows */
+	/* Two-color palette — near-black and off-white — used both ways round: dark
+	   ink on paper in light mode, swapped in dark mode (see the
+	   prefers-color-scheme block below). The secondary tones are blends of the
+	   two, so everything stays in the same family. Ink is 14.7:1 in both modes;
+	   --muted is ~4.8:1, --rule ~1.5:1, --chip ~1.2:1 against --page-bg. */
+	--page-bg: #fbfaf9;       /* off-white */
+	--ink: #252525;           /* near-black text */
+	--muted: #70706f;         /* works dates — lighter than body text */
+	--rule: #d0cfcf;          /* hairlines between works rows */
 	--accent: #a23c25;        /* oxblood — keyboard focus outline */
-	--chip: #e1ddd5;          /* toggle button background — opaque fallback */
+	--chip: #eae9e8;          /* toggle button background — opaque fallback */
 	/* Frosted-glass veil for the toggle buttons. Tuned so that over the bare page
 	   it composites to the same tone as --chip: the buttons look unchanged at rest
 	   and only pick up the blurred page as content scrolls behind them. */
-	--chip-veil: rgba(215, 210, 202, 0.65);
+	--chip-veil: rgba(225, 224, 223, 0.65);
 	--pad: 32px;    /* mobile page margin */
 	--inset: 32px;  /* desktop page margin — also the toggle's offset from the corner */
 	/* Clearance so scrolled content stops above the toggle rather than under it.
@@ -63,6 +66,20 @@
 @supports (height: 100svh) {
 	:root { --toolbar-slack: calc(100lvh - 100svh); }
 }
+/* Dark mode: the same two colors, swapped. Secondary tones are re-blended for
+   the dark page, and the focus outline lightens to terracotta because oxblood
+   is only ~2.3:1 on near-black. */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--page-bg: #252525;       /* near-black */
+		--ink: #fbfaf9;           /* off-white text */
+		--muted: #90908f;         /* works dates — dimmer than body text */
+		--rule: #50504f;          /* hairlines between works rows */
+		--accent: #e07a5f;        /* terracotta — keyboard focus outline, 5.2:1 */
+		--chip: #363636;          /* toggle button background — opaque fallback */
+		--chip-veil: rgba(63, 63, 63, 0.65);
+	}
+}
 
 /* ============================================================
    Reset / base
@@ -71,9 +88,9 @@
 html, body { margin: 0; padding: 0; min-height: 100%; background-color: var(--page-bg); }
 html {
 	font-size: var(--base-size); -webkit-text-size-adjust: none;
-	/* light only: keeps scrollbars and form furniture light even when the
-	   system is in dark mode, since the page itself never goes dark */
-	color-scheme: light;
+	/* follows the system: scrollbars and form furniture match the page in
+	   both light and dark mode */
+	color-scheme: light dark;
 }
 body {
 	-webkit-font-smoothing: antialiased;

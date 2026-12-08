@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <style>
-/* One fixed theme, matching the page: bone tile, near-black glyph. Keep this
-   block free of angle brackets — an SVG is XML, where style content is parsed
-   as markup, so even a bracket inside a comment breaks the file. */
-:root { --tile: #f4f1ea; --glyph: #2e2e2e; }
+/* Matches the page: off-white tile with a near-black glyph, swapped in dark
+   mode. Keep this block free of angle brackets — an SVG is XML, where style
+   content is parsed as markup, so even a bracket inside a comment breaks the file. */
+:root { --tile: #fbfaf9; --glyph: #252525; }
+@media (prefers-color-scheme: dark) {
+	:root { --tile: #252525; --glyph: #fbfaf9; }
+}
 </style>
 <rect width="100" height="100" fill="var(--tile)"/>
 <g fill="var(--glyph)">
